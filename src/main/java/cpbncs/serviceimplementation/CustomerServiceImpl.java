@@ -17,11 +17,12 @@ import java.time.LocalDate;
 public class CustomerServiceImpl implements CustomerService {
 
     private final CustomerRepo customerRepo;
-    private final AddressServiceClient addressServiceClient; // 
+    
+    private final AddressServiceClient addressServiceClient; 
 
     @Override
     public Integer createCustomer(CustomerRequestDTO dto) {
-        log.info("createCustomer called for email: {}", dto.getEmailId());
+        log.info("called email id to check ", dto.getEmailId());
 
         AddressRequestDTO addressDTO = AddressRequestDTO.builder()
                 .addressLine1(dto.getAddressLine1())
@@ -32,7 +33,7 @@ public class CustomerServiceImpl implements CustomerService {
                 .build();
 
         Integer savedAddressId = addressServiceClient.saveAddressAndGetId(addressDTO);
-        log.info("Received Address ID: {}", savedAddressId);
+        log.info("Received Address id from address microservice", savedAddressId);
 
         Customer customer = Customer.builder()
                 .firstName(dto.getFirstName())
@@ -46,7 +47,7 @@ public class CustomerServiceImpl implements CustomerService {
                 .build();
 
         Customer saved = customerRepo.save(customer);
-        log.info("Customer saved with ID: {}", saved.getCustomerId());
+        log.info("Customer saved with address id comes from address microservice", saved.getCustomerId());
         return saved.getCustomerId();
     }
 }

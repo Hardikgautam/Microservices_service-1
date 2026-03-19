@@ -18,7 +18,8 @@ public class CustomerController {
 
     @PostMapping("/create")
     public ResponseEntity<String> createCustomer(@RequestBody CustomerRequestDTO dto) {
-        log.info("CustomerController.createCustomer called");
+        log.info("creating customerdto");
+        
         Integer customerId = customerService.createCustomer(dto);
         return ResponseEntity.ok("Customer created with ID: " + customerId);
     }

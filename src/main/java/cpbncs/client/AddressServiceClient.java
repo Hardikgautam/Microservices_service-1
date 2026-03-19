@@ -9,20 +9,21 @@ import org.springframework.web.client.RestTemplate;
 
 @Component
 @Slf4j
+
 public class AddressServiceClient {
 
     private final RestTemplate restTemplate;
+    
     private final String addressServiceUrl;
 
-    public AddressServiceClient(RestTemplate restTemplate,
-                                @Value("${address.service.url}") String addressServiceUrl) {
+    public AddressServiceClient(RestTemplate restTemplate,@Value("${address.service.url}") String addressServiceUrl) {
         this.restTemplate = restTemplate;
         this.addressServiceUrl = addressServiceUrl;
     }
 
     public Integer saveAddressAndGetId(AddressRequestDTO dto) {
         String url = addressServiceUrl + "/addresses/save";
-        log.info("Calling Address MS at: {}", url);
+        log.info("Calling Address Microservice from this : ", url);
 
         AddressResponse response = restTemplate.postForObject(
                 url, dto, AddressResponse.class);
